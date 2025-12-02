@@ -67,13 +67,17 @@ Bu proje, ASP.NET Core SignalR'?n tüm önemli konular?n? ad?m ad?m örneklerle anl
 
 **Sayfa:** `/06-Lifetime`
 
-### ?? Gelecek Konular (?ste?e Ba?l? Eklenebilir)
+#### 7. [Streaming](./SignalRExample.Web/Docs/07-Streaming-README.md) ? YEN?
+- Server-to-Client streaming (`IAsyncEnumerable<T>`)
+- Client-to-Server streaming (`Subject`)
+- Real-time data feeds (sensor, stock prices)
+- Progress tracking ile streaming
+- Cancellation ve error handling
+- `ChannelReader` kullan?m?
 
-#### 7. Streaming
-- Server-to-client streaming
-- Client-to-server streaming
-- `IAsyncEnumerable` kullan?m?
-- Real-time data feeds
+**Sayfa:** `/07-Streaming`
+
+### ?? Gelecek Konular (?ste?e Ba?l? Eklenebilir)
 
 #### 8. Authentication & Authorization
 - JWT Authentication
@@ -93,6 +97,7 @@ SignalRExample.Web/
 ?   ??? GroupHub.cs                # Grup yönetimi hub
 ?   ??? TypedHub.cs                # Strongly typed hub
 ?   ??? LifetimeHub.cs             # Lifetime events hub
+?   ??? StreamHub.cs               # Streaming hub (YEN?)
 ??? Pages/                         # Razor Pages
 ?   ??? 01-BasicHub.cshtml         # Konu 1
 ?   ??? 02-SendMessage.cshtml      # Konu 2
@@ -100,6 +105,7 @@ SignalRExample.Web/
 ?   ??? 04-Groups.cshtml           # Konu 4
 ?   ??? 05-StronglyTyped.cshtml    # Konu 5
 ?   ??? 06-Lifetime.cshtml         # Konu 6
+?   ??? 07-Streaming.cshtml        # Konu 7 (YEN?)
 ??? wwwroot/
 ?   ??? js/                        # JavaScript dosyalar?
 ?       ??? 01-basic-hub.js        # Konu 1 JS
@@ -108,6 +114,7 @@ SignalRExample.Web/
 ?       ??? 04-groups.js           # Konu 4 JS
 ?       ??? 05-strongly-typed.js   # Konu 5 JS
 ?       ??? 06-lifetime.js         # Konu 6 JS
+?       ??? 07-streaming.js        # Konu 7 JS (YEN?)
 ??? Docs/                          # README dosyalar?
 ?   ??? 01-BasicHub-README.md
 ?   ??? 02-SendMessage-README.md
@@ -115,6 +122,7 @@ SignalRExample.Web/
 ?   ??? 04-Groups-README.md
 ?   ??? 05-StronglyTyped-README.md
 ?   ??? 06-Lifetime-README.md
+?   ??? 07-Streaming-README.md     # (YEN?)
 ??? Program.cs                     # Hub endpoint konfigürasyonu
 ```
 
@@ -145,8 +153,8 @@ SignalRExample.Web/
 6. **Konu 6:** Lifetime Events ? Connection monitoring ve tracking
 
 ### ?leri Seviye
-7. Streaming ? Real-time veri ak??lar?
-8. Security ? Güvenli uygulamalar
+7. **Konu 7:** Streaming ? Real-time veri ak??lar?, IAsyncEnumerable
+8. Security ? Güvenli uygulamalar (yak?nda)
 
 ## ?? Kullan?m ?puçlar?
 
@@ -167,6 +175,7 @@ Her örne?i test ederken:
 - Error handling her zaman yap?n
 - Connection durumunu UI'da gösterin
 - Büyük mesajlarda chunking kullan?n
+- Streaming için cancellation token kullan?n
 
 ## ?? Teknolojiler
 
@@ -182,6 +191,7 @@ Her örne?i test ederken:
 - [SignalR Hubs](https://learn.microsoft.com/aspnet/core/signalr/hubs)
 - [JavaScript Client](https://learn.microsoft.com/aspnet/core/signalr/javascript-client)
 - [Groups](https://learn.microsoft.com/aspnet/core/signalr/groups)
+- [Streaming](https://learn.microsoft.com/aspnet/core/signalr/streaming)
 
 ### Ö?renme Kaynaklar?
 - [SignalR Tutorial - Microsoft Learn](https://learn.microsoft.com/training/modules/aspnet-core-signalr/)
@@ -208,6 +218,11 @@ Yeni konular eklemek için:
 - Event handler'lar?n do?ru kay?tl? oldu?unu kontrol edin
 - Method isimlerinin e?le?ti?ini kontrol edin
 - Connection durumunu kontrol edin
+
+### Streaming Sorunlar?
+- `[EnumeratorCancellation]` attribute kullan?lm?? m??
+- Client-side `.subscribe()` do?ru yaz?lm?? m??
+- Cancellation token düzgün çal???yor mu?
 
 ### Performance Sorunlar?
 - Message buffering kullan?n

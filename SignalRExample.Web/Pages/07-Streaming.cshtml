@@ -1,0 +1,181 @@
+@page
+@model SignalRExample.Web.Pages.StreamingModel
+@{
+    ViewData["Title"] = "07 - SignalR Streaming";
+}
+
+<div class="container mt-4">
+    <h1>@ViewData["Title"]</h1>
+    <p class="lead">Server-to-Client ve Client-to-Server Streaming örnekleri</p>
+    <hr />
+
+    <div class="row mb-3">
+        <div class="col-md-12">
+            <div class="alert alert-info">
+                Ba?lant?: <span id="connectionStatus">Ba?lant? Yok</span>
+                <button id="connectBtn" class="btn btn-sm btn-success float-end">Ba?lan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Server-to-Client Streaming -->
+    <div class="row">
+        <div class="col-md-6">
+            <h4>?? Server-to-Client Streaming</h4>
+
+            <!-- Counter Stream -->
+            <div class="card mb-3">
+                <div class="card-header bg-primary text-white">
+                    <h6>1. Counter Stream</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-2">
+                        <div class="col-6">
+                            <input type="number" class="form-control form-control-sm" id="counterCount" placeholder="Sayaç" value="10" />
+                        </div>
+                        <div class="col-6">
+                            <input type="number" class="form-control form-control-sm" id="counterDelay" placeholder="Gecikme (ms)" value="500" />
+                        </div>
+                    </div>
+                    <button id="startCounterBtn" class="btn btn-primary btn-sm" disabled>Ba?lat</button>
+                    <button id="stopCounterBtn" class="btn btn-danger btn-sm" disabled>Durdur</button>
+                    <div id="counterResult" class="mt-2 p-2 bg-light border rounded">
+                        <strong>Sonuç:</strong> <span id="counterValue">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Time Stream -->
+            <div class="card mb-3">
+                <div class="card-header bg-success text-white">
+                    <h6>2. Real-time Clock Stream</h6>
+                </div>
+                <div class="card-body">
+                    <input type="number" class="form-control form-control-sm mb-2" id="timeDuration" placeholder="Süre (saniye)" value="10" />
+                    <button id="startTimeBtn" class="btn btn-success btn-sm" disabled>Ba?lat</button>
+                    <button id="stopTimeBtn" class="btn btn-danger btn-sm" disabled>Durdur</button>
+                    <div id="timeResult" class="mt-2 p-2 bg-light border rounded">
+                        <strong>Saat:</strong> <span id="timeValue">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sensor Stream -->
+            <div class="card mb-3">
+                <div class="card-header bg-warning">
+                    <h6>3. Sensor Data Stream</h6>
+                </div>
+                <div class="card-body">
+                    <input type="number" class="form-control form-control-sm mb-2" id="sensorCount" placeholder="Veri say?s?" value="20" />
+                    <button id="startSensorBtn" class="btn btn-warning btn-sm" disabled>Ba?lat</button>
+                    <button id="stopSensorBtn" class="btn btn-danger btn-sm" disabled>Durdur</button>
+                    <div id="sensorResult" class="mt-2" style="max-height: 150px; overflow-y: auto;">
+                        <!-- Sensor data buraya -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stock Price Stream -->
+            <div class="card mb-3">
+                <div class="card-header bg-info text-white">
+                    <h6>4. Stock Price Stream</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-2">
+                        <div class="col-6">
+                            <input type="text" class="form-control form-control-sm" id="stockSymbol" placeholder="Sembol" value="AAPL" />
+                        </div>
+                        <div class="col-6">
+                            <input type="number" class="form-control form-control-sm" id="stockCount" placeholder="Say?" value="15" />
+                        </div>
+                    </div>
+                    <button id="startStockBtn" class="btn btn-info btn-sm" disabled>Ba?lat</button>
+                    <button id="stopStockBtn" class="btn btn-danger btn-sm" disabled>Durdur</button>
+                    <div id="stockResult" class="mt-2">
+                        <canvas id="stockChart" width="300" height="150"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Stream -->
+            <div class="card mb-3">
+                <div class="card-header bg-secondary text-white">
+                    <h6>5. Progress Stream</h6>
+                </div>
+                <div class="card-body">
+                    <button id="startProgressBtn" class="btn btn-secondary btn-sm" disabled>??lemi Ba?lat</button>
+                    <button id="stopProgressBtn" class="btn btn-danger btn-sm" disabled>Durdur</button>
+                    <div class="progress mt-3">
+                        <div id="progressBar" class="progress-bar" style="width: 0%">0%</div>
+                    </div>
+                    <div id="progressMessage" class="mt-2 text-center"><small>-</small></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Client-to-Server Streaming -->
+        <div class="col-md-6">
+            <h4>?? Client-to-Server Streaming</h4>
+
+            <!-- Upload Stream -->
+            <div class="card mb-3">
+                <div class="card-header bg-danger text-white">
+                    <h6>6. Upload Stream</h6>
+                </div>
+                <div class="card-body">
+                    <textarea class="form-control form-control-sm mb-2" id="uploadData" rows="4" placeholder="Her sat?ra bir mesaj (en az 10)"></textarea>
+                    <button id="uploadBtn" class="btn btn-danger btn-sm" disabled>Upload Stream Ba?lat</button>
+                    <div id="uploadResult" class="mt-2 p-2 bg-light border rounded">
+                        <small id="uploadStatus">Haz?r</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sum Stream -->
+            <div class="card mb-3">
+                <div class="card-header bg-dark text-white">
+                    <h6>7. Number Sum Stream</h6>
+                </div>
+                <div class="card-body">
+                    <input type="text" class="form-control form-control-sm mb-2" id="numbersInput" placeholder="Say?lar (virgülle ay?r): 1,2,3,4,5" value="1,2,3,4,5" />
+                    <button id="sumBtn" class="btn btn-dark btn-sm" disabled>Sum Stream Ba?lat</button>
+                    <div id="sumResult" class="mt-2 p-2 bg-light border rounded">
+                        <strong>Ara Toplam:</strong> <span id="sumValue">-</span><br>
+                        <strong>Nihai Toplam:</strong> <span id="finalSum">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stream Log -->
+            <div class="card mb-3">
+                <div class="card-header" style="background-color: #6c757d; color: white;">
+                    <h6>Stream Event Log</h6>
+                    <button id="clearLogBtn" class="btn btn-sm btn-outline-light float-end">Temizle</button>
+                </div>
+                <div class="card-body p-2" style="max-height: 400px; overflow-y: auto; background-color: #f8f9fa;">
+                    <div id="streamLog" style="font-family: monospace; font-size: 0.85rem;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bilgilendirme -->
+    <div class="row mt-3">
+        <div class="col-md-12">
+            <div class="alert alert-light border">
+                <h6>?? Streaming Nedir?</h6>
+                <ul class="mb-0" style="font-size: 0.9rem;">
+                    <li><strong>Server-to-Client:</strong> Sunucu <code>IAsyncEnumerable&lt;T&gt;</code> ile veri stream eder</li>
+                    <li><strong>Client-to-Server:</strong> ?stemci <code>Subject</code> ile sunucuya veri stream eder</li>
+                    <li><strong>Cancellation:</strong> Stream herhangi bir anda iptal edilebilir</li>
+                    <li><strong>Use Cases:</strong> Real-time data feeds, progress tracking, live updates</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+    <script src="~/js/07-streaming.js"></script>
+}
