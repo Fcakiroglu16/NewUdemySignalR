@@ -1,0 +1,79 @@
+@page
+@model SignalRExample.Web.Pages.LifetimeModel
+@{
+    ViewData["Title"] = "06 - Connection Lifetime Events";
+}
+
+<div class="container mt-4">
+    <h1>@ViewData["Title"]</h1>
+    <p class="lead">OnConnectedAsync, OnDisconnectedAsync ve Context kullan?m?</p>
+    <hr />
+
+    <div class="row mb-3">
+        <div class="col-md-12">
+            <div class="alert alert-info">
+                Ba?lant?: <span id="connectionStatus">Ba?lant? Yok</span> | 
+                ID: <span id="connectionId" style="cursor:pointer;" title="Kopyala">-</span> |
+                Süre: <span id="duration">0s</span>
+                <button id="connectBtn" class="btn btn-sm btn-success float-end">Ba?lan</button>
+                <button id="disconnectBtn" class="btn btn-sm btn-danger float-end me-2" disabled>Ba?lant?y? Kes</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header bg-primary text-white"><h5>Context Bilgileri</h5></div>
+                <div class="card-body">
+                    <button id="getInfoBtn" class="btn btn-primary" disabled>Ba?lant? Bilgilerini Al</button>
+                    <div id="connectionInfo" class="mt-3"></div>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-header bg-success text-white"><h5>Ba?l? Kullan?c?lar</h5></div>
+                <div class="card-body">
+                    <button id="getUsersBtn" class="btn btn-success" disabled>Kullan?c? Listesi</button>
+                    <div id="usersList" class="mt-3"></div>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-header bg-warning"><h5>Heartbeat Test</h5></div>
+                <div class="card-body">
+                    <button id="heartbeatBtn" class="btn btn-warning" disabled>Heartbeat Gönder</button>
+                    <button id="autoHeartbeatBtn" class="btn btn-outline-warning" disabled>Otomatik Ba?lat</button>
+                    <div id="heartbeatInfo" class="mt-2"></div>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-header bg-danger text-white"><h5>Reconnection Test</h5></div>
+                <div class="card-body">
+                    <button id="forceDisconnectBtn" class="btn btn-danger" disabled>Zorla Disconnect</button>
+                    <p class="text-muted mt-2 mb-0">
+                        <small>withAutomaticReconnect() sayesinde otomatik yeniden ba?lan?r</small>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h5>Lifetime Events</h5>
+                    <button id="clearEvents" class="btn btn-sm btn-outline-light float-end">Temizle</button>
+                </div>
+                <div class="card-body" style="max-height: 600px; overflow-y: auto;">
+                    <div id="eventsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+    <script src="~/js/06-lifetime.js"></script>
+}

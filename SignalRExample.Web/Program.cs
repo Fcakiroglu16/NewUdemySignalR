@@ -32,6 +32,8 @@ app.MapHub<MyHub>("/myhub");
 app.MapHub<ChatHub>("/chathub");
 app.MapHub<NotificationHub>("/notificationhub");
 app.MapHub<GroupHub>("/grouphub");
+app.MapHub<TypedHub>("/typedhub");
+app.MapHub<LifetimeHub>("/lifetimehub");
 
 app.MapStaticAssets();
 app.MapRazorPages()

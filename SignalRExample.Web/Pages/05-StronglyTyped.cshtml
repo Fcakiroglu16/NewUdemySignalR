@@ -1,0 +1,153 @@
+@page
+@model SignalRExample.Web.Pages.StronglyTypedModel
+@{
+    ViewData["Title"] = "05 - Strongly Typed Hubs";
+}
+
+<div class="container mt-4">
+    <h1>@ViewData["Title"]</h1>
+    <p class="lead">Type-safe SignalR client calls ile IntelliSense deste?i</p>
+    <hr />
+
+    <div class="row mb-3">
+        <div class="col-md-12">
+            <div class="alert alert-info">
+                Ba?lant?: <span id="connectionStatus">Ba?lant? Yok</span> | ID: <span id="connectionId">-</span>
+                <button id="connectBtn" class="btn btn-sm btn-success float-end">Ba?lan</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <!-- Type-Safe Mesajlar -->
+            <div class="card mb-3">
+                <div class="card-header bg-primary text-white">
+                    <h5>Type-Safe Mesajlar</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <input type="text" class="form-control mb-2" id="userInput" placeholder="Kullan?c? ad?" />
+                        <input type="text" class="form-control mb-2" id="messageInput" placeholder="Mesaj" />
+                        <button id="sendMsgBtn" class="btn btn-primary" disabled>Mesaj Gönder</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notification -->
+            <div class="card mb-3">
+                <div class="card-header bg-success text-white">
+                    <h5>Type-Safe Notification</h5>
+                </div>
+                <div class="card-body">
+                    <input type="text" class="form-control mb-2" id="notifTitle" placeholder="Ba?l?k" />
+                    <input type="text" class="form-control mb-2" id="notifMessage" placeholder="Mesaj" />
+                    <select class="form-control mb-2" id="notifType">
+                        <option value="info">Bilgi</option>
+                        <option value="success">Ba?ar?</option>
+                        <option value="warning">Uyar?</option>
+                        <option value="error">Hata</option>
+                    </select>
+                    <button id="sendNotifBtn" class="btn btn-success" disabled>Bildirim Gönder</button>
+                </div>
+            </div>
+
+            <!-- Typed Message -->
+            <div class="card mb-3">
+                <div class="card-header bg-warning">
+                    <h5>Complex Typed Message</h5>
+                </div>
+                <div class="card-body">
+                    <input type="text" class="form-control mb-2" id="typedSender" placeholder="Gönderen" />
+                    <input type="text" class="form-control mb-2" id="typedContent" placeholder="?çerik" />
+                    <select class="form-control mb-2" id="typedCategory">
+                        <option value="general">Genel</option>
+                        <option value="important">Önemli</option>
+                        <option value="urgent">Acil</option>
+                    </select>
+                    <button id="sendTypedBtn" class="btn btn-warning" disabled>Typed Mesaj Gönder</button>
+                </div>
+            </div>
+
+            <!-- Progress -->
+            <div class="card mb-3">
+                <div class="card-header bg-info text-white">
+                    <h5>Progress Tracking</h5>
+                </div>
+                <div class="card-body">
+                    <button id="progressBtn" class="btn btn-info" disabled>??lemi Ba?lat</button>
+                    <div class="progress mt-3">
+                        <div id="progressBar" class="progress-bar" role="progressbar" style="width: 0%">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Handling -->
+            <div class="card mb-3">
+                <div class="card-header bg-danger text-white">
+                    <h5>Error Handling</h5>
+                </div>
+                <div class="card-body">
+                    <input type="text" class="form-control mb-2" id="dataInput" placeholder="Veri girin (bo? b?rak?n test için)" />
+                    <button id="processBtn" class="btn btn-danger" disabled>Veriyi ??le</button>
+                    <div id="errorDiv" class="alert alert-danger mt-2" style="display:none;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <!-- Mesajlar -->
+            <div class="card mb-3">
+                <div class="card-header bg-dark text-white">
+                    <h5>Mesajlar (ReceiveMessage)</h5>
+                    <button id="clearMsg" class="btn btn-sm btn-outline-light float-end">Temizle</button>
+                </div>
+                <div class="card-body" style="max-height: 250px; overflow-y: auto;">
+                    <div id="messagesList"></div>
+                </div>
+            </div>
+
+            <!-- Bildirimler -->
+            <div class="card mb-3">
+                <div class="card-header bg-secondary text-white">
+                    <h5>Bildirimler (ReceiveNotification)</h5>
+                    <button id="clearNotif" class="btn btn-sm btn-outline-light float-end">Temizle</button>
+                </div>
+                <div class="card-body" style="max-height: 250px; overflow-y: auto;">
+                    <div id="notificationsList"></div>
+                </div>
+            </div>
+
+            <!-- Typed Messages -->
+            <div class="card mb-3">
+                <div class="card-header" style="background-color: #6c757d; color: white;">
+                    <h5>Typed Messages (ReceiveTypedMessage)</h5>
+                    <button id="clearTyped" class="btn btn-sm btn-outline-light float-end">Temizle</button>
+                </div>
+                <div class="card-body" style="max-height: 250px; overflow-y: auto;">
+                    <div id="typedMessagesList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bilgilendirme -->
+    <div class="row mt-3">
+        <div class="col-md-12">
+            <div class="alert alert-light border">
+                <h6>?? Strongly Typed Hubs Avantajlar?:</h6>
+                <ul class="mb-0">
+                    <li><strong>IntelliSense:</strong> Client method'lar? otomatik tamamlan?r</li>
+                    <li><strong>Compile-time Check:</strong> Method imzas? hatalar? derleme zaman?nda yakalan?r</li>
+                    <li><strong>Type Safety:</strong> Parametre tipleri interface'den gelir</li>
+                    <li><strong>Refactoring:</strong> Method ad? de?i?ince tüm kullan?mlar güncellenir</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+    <script src="~/js/05-strongly-typed.js"></script>
+}

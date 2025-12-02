@@ -22,7 +22,7 @@
 
     <div class="row">
         <!-- Konu 1 -->
-        <div class="col-md-6 mb-4">
+        <div class="col-md-6 col-lg-4 mb-4">
             <div class="card h-100">
                 <div class="card-header bg-primary text-white">
                     <h5>01 - Temel SignalR Hub</h5>
@@ -32,59 +32,87 @@
                     ✅ Bağlantı kurma/kesme<br>
                     ✅ Basit mesaj gönderme<br>
                     ✅ Server method çağırma</p>
-                    <a href="/01-BasicHub" class="btn btn-primary">Konuya Git →</a>
-                    <a href="/Docs/01-BasicHub-README.md" class="btn btn-outline-primary">README</a>
+                    <a href="/01-BasicHub" class="btn btn-primary btn-sm">Konuya Git →</a>
                 </div>
             </div>
         </div>
 
         <!-- Konu 2 -->
-        <div class="col-md-6 mb-4">
+        <div class="col-md-6 col-lg-4 mb-4">
             <div class="card h-100">
                 <div class="card-header bg-success text-white">
-                    <h5>02 - İstemciden Sunucuya Mesaj</h5>
+                    <h5>02 - İstemciden Sunucuya</h5>
                 </div>
                 <div class="card-body">
                     <p>✅ String/Object parametreler<br>
                     ✅ Array/List gönderme<br>
-                    ✅ Geri dönüş değeri alma<br>
-                    ✅ Validation ve hata yönetimi</p>
-                    <a href="/02-SendMessage" class="btn btn-success">Konuya Git →</a>
-                    <a href="/Docs/02-SendMessage-README.md" class="btn btn-outline-success">README</a>
+                    ✅ Geri dönüş değeri<br>
+                    ✅ Validation</p>
+                    <a href="/02-SendMessage" class="btn btn-success btn-sm">Konuya Git →</a>
                 </div>
             </div>
         </div>
 
         <!-- Konu 3 -->
-        <div class="col-md-6 mb-4">
+        <div class="col-md-6 col-lg-4 mb-4">
             <div class="card h-100">
                 <div class="card-header bg-warning">
-                    <h5>03 - Sunucudan İstemciye Mesaj</h5>
+                    <h5>03 - Sunucudan İstemciye</h5>
                 </div>
                 <div class="card-body">
-                    <p>✅ Clients.All / Caller / Others<br>
-                    ✅ Specific client mesajları<br>
-                    ✅ Clients.AllExcept<br>
-                    ✅ Background Service mesajları</p>
-                    <a href="/03-ReceiveMessage" class="btn btn-warning">Konuya Git →</a>
-                    <a href="/Docs/03-ReceiveMessage-README.md" class="btn btn-outline-warning">README</a>
+                    <p>✅ Clients.All/Caller/Others<br>
+                    ✅ Specific client<br>
+                    ✅ AllExcept<br>
+                    ✅ Background Service</p>
+                    <a href="/03-ReceiveMessage" class="btn btn-warning btn-sm">Konuya Git →</a>
                 </div>
             </div>
         </div>
 
         <!-- Konu 4 -->
-        <div class="col-md-6 mb-4">
+        <div class="col-md-6 col-lg-4 mb-4">
             <div class="card h-100">
                 <div class="card-header bg-info text-white">
                     <h5>04 - Grup Yönetimi</h5>
                 </div>
                 <div class="card-body">
                     <p>✅ Gruba ekleme/çıkarma<br>
-                    ✅ Gruba mesaj gönderme<br>
-                    ✅ Çoklu grup işlemleri<br>
-                    ✅ Chat odaları örneği</p>
-                    <a href="/04-Groups" class="btn btn-info">Konuya Git →</a>
-                    <a href="/Docs/04-Groups-README.md" class="btn btn-outline-info">README</a>
+                    ✅ Gruba mesaj<br>
+                    ✅ Çoklu gruplar<br>
+                    ✅ Chat odaları</p>
+                    <a href="/04-Groups" class="btn btn-info btn-sm">Konuya Git →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Konu 5 -->
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-secondary text-white">
+                    <h5>05 - Strongly Typed Hubs</h5>
+                </div>
+                <div class="card-body">
+                    <p>✅ Interface tanımlama<br>
+                    ✅ Type-safe calls<br>
+                    ✅ IntelliSense<br>
+                    ✅ Compile-time check</p>
+                    <a href="/05-StronglyTyped" class="btn btn-secondary btn-sm">Konuya Git →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Konu 6 -->
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-dark text-white">
+                    <h5>06 - Connection Lifetime</h5>
+                </div>
+                <div class="card-body">
+                    <p>✅ OnConnected/Disconnected<br>
+                    ✅ Context kullanımı<br>
+                    ✅ User tracking<br>
+                    ✅ Automatic reconnect</p>
+                    <a href="/06-Lifetime" class="btn btn-dark btn-sm">Konuya Git →</a>
                 </div>
             </div>
         </div>
@@ -96,8 +124,6 @@
                 <div class="card-body">
                     <h5>🚧 Yakında Eklenecek Konular</h5>
                     <ul class="mb-0">
-                        <li><strong>05 - Strongly Typed Hubs:</strong> Type-safe client calls, IntelliSense desteği</li>
-                        <li><strong>06 - Connection Lifetime:</strong> OnConnected/Disconnected events, user tracking</li>
                         <li><strong>07 - Streaming:</strong> Server-to-client, client-to-server streaming</li>
                         <li><strong>08 - Security:</strong> Authentication, Authorization, JWT</li>
                     </ul>
@@ -126,7 +152,6 @@
             <h5>📚 Kaynaklar</h5>
             <a href="https://learn.microsoft.com/aspnet/core/signalr" target="_blank" class="btn btn-outline-primary m-1">Microsoft SignalR Docs</a>
             <a href="https://github.com/Fcakiroglu16/NewUdemySignalR" target="_blank" class="btn btn-outline-dark m-1">GitHub Repo</a>
-            <a href="/README.md" class="btn btn-outline-secondary m-1">Ana README</a>
         </div>
     </div>
 </div>

@@ -6,9 +6,9 @@ Bu proje, ASP.NET Core SignalR'?n tüm önemli konular?n? ad?m ad?m örneklerle anl
 
 ## ?? Konu Listesi
 
-### ? Haz?r Konular
+### ? Tamamlanm?? Konular
 
-#### 1. [Temel SignalR Hub](./Docs/01-BasicHub-README.md)
+#### 1. [Temel SignalR Hub](./SignalRExample.Web/Docs/01-BasicHub-README.md)
 - SignalR Hub nedir?
 - Ba?lant? kurma ve kesme
 - Basit mesaj gönderme/alma
@@ -17,7 +17,7 @@ Bu proje, ASP.NET Core SignalR'?n tüm önemli konular?n? ad?m ad?m örneklerle anl
 
 **Sayfa:** `/01-BasicHub`
 
-#### 2. [?stemciden Sunucuya Mesaj Gönderme](./Docs/02-SendMessage-README.md)
+#### 2. [?stemciden Sunucuya Mesaj Gönderme](./SignalRExample.Web/Docs/02-SendMessage-README.md)
 - Basit string parametreler
 - Complex object gönderme
 - Çoklu parametreler
@@ -28,7 +28,7 @@ Bu proje, ASP.NET Core SignalR'?n tüm önemli konular?n? ad?m ad?m örneklerle anl
 
 **Sayfa:** `/02-SendMessage`
 
-#### 3. [Sunucudan ?stemciye Mesaj Gönderme](./Docs/03-ReceiveMessage-README.md)
+#### 3. [Sunucudan ?stemciye Mesaj Gönderme](./SignalRExample.Web/Docs/03-ReceiveMessage-README.md)
 - `Clients.All` - Tüm istemcilere
 - `Clients.Caller` - Sadece ça??rana
 - `Clients.Others` - Ça??ran hariç
@@ -39,7 +39,7 @@ Bu proje, ASP.NET Core SignalR'?n tüm önemli konular?n? ad?m ad?m örneklerle anl
 
 **Sayfa:** `/03-ReceiveMessage`
 
-#### 4. [Grup Yönetimi](./Docs/04-Groups-README.md)
+#### 4. [Grup Yönetimi](./SignalRExample.Web/Docs/04-Groups-README.md)
 - Gruba ekleme/ç?karma
 - Gruba mesaj gönderme
 - Çoklu grup i?lemleri
@@ -48,18 +48,26 @@ Bu proje, ASP.NET Core SignalR'?n tüm önemli konular?n? ad?m ad?m örneklerle anl
 
 **Sayfa:** `/04-Groups`
 
-### ?? Gelecek Konular (Kendiniz Ekleyebilirsiniz)
-
-#### 5. Strongly Typed Hubs
-- Interface tan?mlama
+#### 5. [Strongly Typed Hubs](./SignalRExample.Web/Docs/05-StronglyTyped-README.md)
+- Interface tan?mlama (`ITypedHubClient`)
 - Type-safe client calls
 - IntelliSense deste?i
+- Compile-time hata kontrolü
+- Progress tracking örne?i
 
-#### 6. Connection Lifetime Events
-- `OnConnectedAsync`
-- `OnDisconnectedAsync`
-- Context bilgileri
+**Sayfa:** `/05-StronglyTyped`
+
+#### 6. [Connection Lifetime Events](./SignalRExample.Web/Docs/06-Lifetime-README.md)
+- `OnConnectedAsync` event
+- `OnDisconnectedAsync` event
+- Context bilgileri (ConnectionId, User, etc.)
 - User tracking
+- Automatic reconnection
+- Heartbeat/keep-alive
+
+**Sayfa:** `/06-Lifetime`
+
+### ?? Gelecek Konular (?ste?e Ba?l? Eklenebilir)
 
 #### 7. Streaming
 - Server-to-client streaming
@@ -83,22 +91,30 @@ SignalRExample.Web/
 ?   ??? ChatHub.cs                 # Chat hub
 ?   ??? NotificationHub.cs         # Notification hub + Background Service
 ?   ??? GroupHub.cs                # Grup yönetimi hub
+?   ??? TypedHub.cs                # Strongly typed hub
+?   ??? LifetimeHub.cs             # Lifetime events hub
 ??? Pages/                         # Razor Pages
 ?   ??? 01-BasicHub.cshtml         # Konu 1
 ?   ??? 02-SendMessage.cshtml      # Konu 2
 ?   ??? 03-ReceiveMessage.cshtml   # Konu 3
 ?   ??? 04-Groups.cshtml           # Konu 4
+?   ??? 05-StronglyTyped.cshtml    # Konu 5
+?   ??? 06-Lifetime.cshtml         # Konu 6
 ??? wwwroot/
 ?   ??? js/                        # JavaScript dosyalar?
 ?       ??? 01-basic-hub.js        # Konu 1 JS
 ?       ??? 02-send-message.js     # Konu 2 JS
 ?       ??? 03-receive-message.js  # Konu 3 JS
 ?       ??? 04-groups.js           # Konu 4 JS
+?       ??? 05-strongly-typed.js   # Konu 5 JS
+?       ??? 06-lifetime.js         # Konu 6 JS
 ??? Docs/                          # README dosyalar?
 ?   ??? 01-BasicHub-README.md
 ?   ??? 02-SendMessage-README.md
 ?   ??? 03-ReceiveMessage-README.md
 ?   ??? 04-Groups-README.md
+?   ??? 05-StronglyTyped-README.md
+?   ??? 06-Lifetime-README.md
 ??? Program.cs                     # Hub endpoint konfigürasyonu
 ```
 
@@ -124,10 +140,13 @@ SignalRExample.Web/
 3. **Konu 3:** Sunucudan ?stemciye ? Farkl? hedeflere mesaj göndermeyi ö?renin
 4. **Konu 4:** Grup Yönetimi ? Chat odalar? gibi grup sistemleri olu?turun
 
+### Orta Seviye
+5. **Konu 5:** Strongly Typed Hubs ? Type-safe geli?tirme
+6. **Konu 6:** Lifetime Events ? Connection monitoring ve tracking
+
 ### ?leri Seviye
-5. Strongly Typed Hubs ? Type-safe geli?tirme
-6. Streaming ? Real-time veri ak??lar?
-7. Security ? Güvenli uygulamalar
+7. Streaming ? Real-time veri ak??lar?
+8. Security ? Güvenli uygulamalar
 
 ## ?? Kullan?m ?puçlar?
 
