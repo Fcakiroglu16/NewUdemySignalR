@@ -1,22 +1,14 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.9.34607.119
+# Visual Studio Version 18
+VisualStudioVersion = 18.0.11222.15 d18.0
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UdemySignalR.Web", "UdemySignalR.Web\UdemySignalR.Web.csproj", "{FF89C28D-0C35-4527-84A3-E6E41EEDFFBB}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SignalRClientConsoleApp", "SignalRClientConsoleApp\SignalRClientConsoleApp.csproj", "{D7D7B9CE-1EEC-428C-B755-F81EAC409316}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{40EBF496-B084-4D8C-94E6-72587C465AA6}"
 	ProjectSection(SolutionItems) = preProject
 		.editorconfig = .editorconfig
 	EndProjectSection
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SignalRClientWorkerServiceApp", "SignalRClientWorkerServiceApp\SignalRClientWorkerServiceApp.csproj", "{D6B168D8-CDC2-4624-AE84-59C9A8DB4F39}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UdemySignalR.API", "UdemySignalR.API\UdemySignalR.API.csproj", "{878EE67A-B368-47A9-937A-BC8F5F9AD8C3}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UdemySampleProject.Web", "UdemySampleProject.Web\UdemySampleProject.Web.csproj", "{E80CA8B4-B221-4AE7-B861-97E0D9D2DA73}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SignalRExample.Web", "SignalRExample.Web\SignalRExample.Web.csproj", "{C0930ACE-0E48-4BA1-82AD-EA1456BDA7ED}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -24,26 +16,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{FF89C28D-0C35-4527-84A3-E6E41EEDFFBB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{FF89C28D-0C35-4527-84A3-E6E41EEDFFBB}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{FF89C28D-0C35-4527-84A3-E6E41EEDFFBB}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{FF89C28D-0C35-4527-84A3-E6E41EEDFFBB}.Release|Any CPU.Build.0 = Release|Any CPU
-		{D7D7B9CE-1EEC-428C-B755-F81EAC409316}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{D7D7B9CE-1EEC-428C-B755-F81EAC409316}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{D7D7B9CE-1EEC-428C-B755-F81EAC409316}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{D7D7B9CE-1EEC-428C-B755-F81EAC409316}.Release|Any CPU.Build.0 = Release|Any CPU
-		{D6B168D8-CDC2-4624-AE84-59C9A8DB4F39}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{D6B168D8-CDC2-4624-AE84-59C9A8DB4F39}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{D6B168D8-CDC2-4624-AE84-59C9A8DB4F39}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{D6B168D8-CDC2-4624-AE84-59C9A8DB4F39}.Release|Any CPU.Build.0 = Release|Any CPU
-		{878EE67A-B368-47A9-937A-BC8F5F9AD8C3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{878EE67A-B368-47A9-937A-BC8F5F9AD8C3}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{878EE67A-B368-47A9-937A-BC8F5F9AD8C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{878EE67A-B368-47A9-937A-BC8F5F9AD8C3}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E80CA8B4-B221-4AE7-B861-97E0D9D2DA73}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E80CA8B4-B221-4AE7-B861-97E0D9D2DA73}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E80CA8B4-B221-4AE7-B861-97E0D9D2DA73}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E80CA8B4-B221-4AE7-B861-97E0D9D2DA73}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C0930ACE-0E48-4BA1-82AD-EA1456BDA7ED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C0930ACE-0E48-4BA1-82AD-EA1456BDA7ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C0930ACE-0E48-4BA1-82AD-EA1456BDA7ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C0930ACE-0E48-4BA1-82AD-EA1456BDA7ED}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,0 +1,239 @@
+@page
+@model SignalRExample.Web.Pages.SendMessageModel
+@{
+    ViewData["Title"] = "02 - ?stemciden Sunucuya Mesaj Gönderme";
+}
+
+<div class="container mt-4">
+    <h1>@ViewData["Title"]</h1>
+    <hr />
+
+    <!-- Ba?lant? Durumu -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="alert alert-info" role="alert">
+                Ba?lant? Durumu: <strong id="connectionStatus">Ba?lant? Yok</strong>
+                <button id="connectBtn" class="btn btn-sm btn-success float-end">Ba?lan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. Basit String Parametreler -->
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5>1. Basit String Parametreler</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <input type="text" class="form-control" id="simpleUser" placeholder="Kullan?c? ad?" />
+                    </div>
+                    <div class="mb-2">
+                        <input type="text" class="form-control" id="simpleMessage" placeholder="Mesaj" />
+                    </div>
+                    <button id="sendSimpleBtn" class="btn btn-primary" disabled>Gönder</button>
+                    <small class="text-muted d-block mt-2">invoke("SendMessage", user, message)</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Complex Object Gönderme -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5>2. Complex Object Gönderme</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <input type="text" class="form-control" id="objectUser" placeholder="Kullan?c? ad?" />
+                    </div>
+                    <div class="mb-2">
+                        <input type="text" class="form-control" id="objectMessage" placeholder="Mesaj" />
+                    </div>
+                    <div class="mb-2">
+                        <select class="form-control" id="messageType">
+                            <option value="Normal">Normal</option>
+                            <option value="Important">Önemli</option>
+                            <option value="Urgent">Acil</option>
+                        </select>
+                    </div>
+                    <button id="sendObjectBtn" class="btn btn-success" disabled>Gönder</button>
+                    <small class="text-muted d-block mt-2">invoke("SendChatMessage", object)</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Çoklu Parametreler -->
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-warning">
+                    <h5>3. Çoklu Farkl? Tip Parametreler</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <input type="text" class="form-control" id="notifTitle" placeholder="Ba?l?k" />
+                    </div>
+                    <div class="mb-2">
+                        <input type="text" class="form-control" id="notifMessage" placeholder="Mesaj" />
+                    </div>
+                    <div class="mb-2">
+                        <select class="form-control" id="notifType">
+                            <option value="info">Bilgi</option>
+                            <option value="success">Ba?ar?</option>
+                            <option value="warning">Uyar?</option>
+                            <option value="error">Hata</option>
+                        </select>
+                    </div>
+                    <div class="mb-2">
+                        <input type="number" class="form-control" id="notifPriority" placeholder="Öncelik (1-5)" min="1" max="5" value="1" />
+                    </div>
+                    <button id="sendNotificationBtn" class="btn btn-warning" disabled>Gönder</button>
+                    <small class="text-muted d-block mt-2">invoke("SendNotification", title, msg, type, priority)</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Array/List Gönderme -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5>4. Array/List Gönderme</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <textarea class="form-control" id="bulkMessages" rows="4" placeholder="Her sat?ra bir mesaj (en fazla 5)"></textarea>
+                    </div>
+                    <button id="sendBulkBtn" class="btn btn-info" disabled>Toplu Gönder</button>
+                    <small class="text-muted d-block mt-2">invoke("SendBulkMessages", array)</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Geri Dönü? De?eri Olan Methodlar -->
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5>5a. Echo (String Dönü?)</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <input type="text" class="form-control" id="echoInput" placeholder="Mesaj" />
+                    </div>
+                    <button id="echoBtn" class="btn btn-secondary" disabled>Echo Al</button>
+                    <div class="mt-2">
+                        <strong>Yan?t:</strong> <span id="echoResult">-</span>
+                    </div>
+                    <small class="text-muted d-block mt-2">await invoke("EchoMessage", msg)</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h5>5b. Object Dönü?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <input type="text" class="form-control" id="infoInput" placeholder="Mesaj" />
+                    </div>
+                    <button id="getInfoBtn" class="btn btn-dark" disabled>Bilgi Al</button>
+                    <div class="mt-2" id="infoResult">
+                        <small class="text-muted">Sonuç burada görünecek</small>
+                    </div>
+                    <small class="text-muted d-block mt-2">await invoke("GetMessageInfo", msg)</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h5>5c. Async ??lem</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <input type="number" class="form-control mb-1" id="calcA" placeholder="Say? 1" value="5" />
+                        <input type="number" class="form-control" id="calcB" placeholder="Say? 2" value="3" />
+                    </div>
+                    <button id="calculateBtn" class="btn btn-danger" disabled>Hesapla</button>
+                    <div class="mt-2">
+                        <strong>Sonuç:</strong> <span id="calcResult">-</span>
+                    </div>
+                    <small class="text-muted d-block mt-2">await invoke("CalculateAsync", a, b)</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Validation -->
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5>6. Validation ?çeren Method</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <input type="text" class="form-control" id="validUser" placeholder="Kullan?c? ad? (zorunlu)" />
+                    </div>
+                    <div class="mb-2">
+                        <input type="text" class="form-control" id="validMessage" placeholder="Mesaj (max 500 karakter)" />
+                    </div>
+                    <button id="sendValidatedBtn" class="btn btn-danger" disabled>Do?rula ve Gönder</button>
+                    <div id="validationError" class="alert alert-danger mt-2" style="display:none;"></div>
+                    <small class="text-muted d-block mt-2">invoke("SendValidatedMessage", user, msg)</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Caller Bilgisi -->
+        <div class="col-md-6">
+            <div class="card border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h5>7. Caller-Specific ??lemler</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <input type="text" class="form-control" id="privateMsg" placeholder="Private mesaj" />
+                    </div>
+                    <button id="sendPrivateBtn" class="btn btn-primary" disabled>Sadece Bana Gönder</button>
+                    
+                    <hr />
+                    
+                    <div class="mb-2">
+                        <input type="text" class="form-control" id="othersUser" placeholder="Kullan?c? ad?" />
+                        <input type="text" class="form-control mt-1" id="othersMsg" placeholder="Mesaj" />
+                    </div>
+                    <button id="sendOthersBtn" class="btn btn-outline-primary" disabled>Di?erlerine Gönder</button>
+                    <small class="text-muted d-block mt-2">Clients.Caller vs Clients.Others</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mesajlar Listesi -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h5>Al?nan Mesajlar</h5>
+                    <button id="clearBtn" class="btn btn-sm btn-outline-light float-end">Temizle</button>
+                </div>
+                <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                    <div id="messagesList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+    <script src="~/js/02-send-message.js"></script>
+}

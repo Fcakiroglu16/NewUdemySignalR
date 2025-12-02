@@ -1,0 +1,88 @@
+@page
+@model SignalRExample.Web.Pages.BasicHubModel
+@{
+    ViewData["Title"] = "01 - Temel SignalR Hub";
+}
+
+<div class="container mt-4">
+    <h1>@ViewData["Title"]</h1>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5>SignalR Ba?lant? Durumu</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info" role="alert">
+                        Ba?lant? Durumu: <strong id="connectionStatus">Ba?lant? Yok</strong>
+                    </div>
+                    <div class="mb-3">
+                        <p><strong>Ba?lant? ID:</strong> <span id="connectionId">-</span></p>
+                    </div>
+                    <button id="connectBtn" class="btn btn-success">Ba?lan</button>
+                    <button id="disconnectBtn" class="btn btn-danger" disabled>Ba?lant?y? Kes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5>Mesaj Gönder</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="userInput" class="form-label">Kullan?c? Ad?:</label>
+                        <input type="text" class="form-control" id="userInput" placeholder="Ad?n?z? girin" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="messageInput" class="form-label">Mesaj:</label>
+                        <input type="text" class="form-control" id="messageInput" placeholder="Mesaj?n?z? girin" />
+                    </div>
+                    <button id="sendBtn" class="btn btn-primary" disabled>Gönder</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5>Sunucu Saati</h5>
+                </div>
+                <div class="card-body">
+                    <p>Sunucudan gerçek zamanl? saat bilgisi al?n</p>
+                    <button id="getTimeBtn" class="btn btn-secondary" disabled>Saat Al</button>
+                    <div class="mt-3">
+                        <strong>Sunucu Saati:</strong> <span id="serverTime">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-warning">
+                    <h5>Mesajlar</h5>
+                </div>
+                <div class="card-body">
+                    <ul id="messagesList" class="list-group">
+                        <!-- Mesajlar buraya eklenecek -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- SignalR JavaScript kütüphanesi -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+    <!-- Konu 1 JavaScript dosyas? -->
+    <script src="~/js/01-basic-hub.js"></script>
+}

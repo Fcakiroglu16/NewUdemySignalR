@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SignalR Eğitim Projesi</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SignalRExample.Web.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-page="/Index">📡 SignalR Eğitim</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-page="/Index">🏠 Ana Sayfa</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="lessonDropdown" role="button" data-bs-toggle="dropdown">
+                                📚 Konular
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="lessonDropdown">
+                                <li><a class="dropdown-item" asp-page="/01-BasicHub">01 - Temel SignalR Hub</a></li>
+                                <li><a class="dropdown-item" asp-page="/02-SendMessage">02 - İstemciden Sunucuya Mesaj</a></li>
+                                <li><a class="dropdown-item" asp-page="/03-ReceiveMessage">03 - Sunucudan İstemciye Mesaj</a></li>
+                                <li><a class="dropdown-item" asp-page="/04-Groups">04 - Grup Yönetimi</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item disabled">05 - Strongly Typed (Yakında)</a></li>
+                                <li><a class="dropdown-item disabled">06 - Lifetime Events (Yakında)</a></li>
+                                <li><a class="dropdown-item disabled">07 - Streaming (Yakında)</a></li>
+                                <li><a class="dropdown-item disabled">08 - Security (Yakında)</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <span class="navbar-text">
+                        <small>ASP.NET Core 10.0 + SignalR</small>
+                    </span>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <div class="container-fluid">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted mt-5">
+        <div class="container">
+            &copy; 2025 - SignalR Eğitim Projesi - 
+            <a href="https://github.com/Fcakiroglu16/NewUdemySignalR" target="_blank">GitHub</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

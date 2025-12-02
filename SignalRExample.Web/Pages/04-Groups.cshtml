@@ -1,0 +1,65 @@
+@page
+@model SignalRExample.Web.Pages.GroupsModel
+@{
+    ViewData["Title"] = "04 - Grup Yönetimi";
+}
+
+<div class="container mt-4">
+    <h1>@ViewData["Title"]</h1>
+    <hr />
+
+    <div class="row mb-3">
+        <div class="col-md-12">
+            <div class="alert alert-info">
+                Ba?lant?: <span id="connectionStatus">Ba?lant? Yok</span> | ID: <span id="connectionId">-</span>
+                <button id="connectBtn" class="btn btn-sm btn-success float-end">Ba?lan</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header bg-primary text-white">Grup ??lemleri</div>
+                <div class="card-body">
+                    <input type="text" class="form-control mb-2" id="groupName" placeholder="Grup ad?" />
+                    <button id="joinBtn" class="btn btn-primary" disabled>Gruba Kat?l</button>
+                    <button id="leaveBtn" class="btn btn-danger" disabled>Gruptan Ayr?l</button>
+                    <hr />
+                    <input type="text" class="form-control mb-2" id="groupMsg" placeholder="Grup mesaj?" />
+                    <button id="sendGroupBtn" class="btn btn-success" disabled>Gruba Mesaj Gönder</button>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-header bg-success text-white">Chat Odalar?</div>
+                <div class="card-body">
+                    <input type="text" class="form-control mb-2" id="roomName" placeholder="Oda ad?" />
+                    <input type="text" class="form-control mb-2" id="userName" placeholder="Kullan?c? ad?" />
+                    <button id="joinRoomBtn" class="btn btn-primary" disabled>Odaya Kat?l</button>
+                    <button id="leaveRoomBtn" class="btn btn-danger" disabled>Odadan Ayr?l</button>
+                    <hr />
+                    <input type="text" class="form-control mb-2" id="chatMsg" placeholder="Chat mesaj?" />
+                    <button id="sendChatBtn" class="btn btn-success" disabled>Mesaj Gönder</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    Mesajlar
+                    <button id="clearBtn" class="btn btn-sm btn-outline-light float-end">Temizle</button>
+                </div>
+                <div class="card-body" style="max-height: 600px; overflow-y: auto;">
+                    <div id="messagesList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+    <script src="~/js/04-groups.js"></script>
+}

@@ -1,0 +1,189 @@
+@page
+@model SignalRExample.Web.Pages.ReceiveMessageModel
+@{
+    ViewData["Title"] = "03 - Sunucudan ?stemciye Mesaj Gönderme";
+}
+
+<div class="container mt-4">
+    <h1>@ViewData["Title"]</h1>
+    <hr />
+
+    <!-- Ba?lant? Durumu -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="alert alert-info" role="alert">
+                <strong>Ba?lant?:</strong> <span id="connectionStatus">Ba?lant? Yok</span> | 
+                <strong>Connection ID:</strong> <span id="connectionId">-</span>
+                <button id="connectBtn" class="btn btn-sm btn-success float-end">Ba?lan</button>
+                <button id="disconnectBtn" class="btn btn-sm btn-danger float-end me-2" disabled>Ba?lant?y? Kes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Kontrolleri -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5>Test Kontrolleri</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- 1. Broadcast -->
+                        <div class="col-md-3 mb-2">
+                            <input type="text" class="form-control mb-1" id="broadcastInput" placeholder="Broadcast mesaj?" />
+                            <button id="broadcastBtn" class="btn btn-primary btn-sm w-100" disabled>1. Tümüne Gönder (All)</button>
+                        </div>
+
+                        <!-- 2. To Me -->
+                        <div class="col-md-3 mb-2">
+                            <input type="text" class="form-control mb-1" id="toMeInput" placeholder="Ki?isel mesaj" />
+                            <button id="toMeBtn" class="btn btn-success btn-sm w-100" disabled>2. Bana Gönder (Caller)</button>
+                        </div>
+
+                        <!-- 3. To Others -->
+                        <div class="col-md-3 mb-2">
+                            <input type="text" class="form-control mb-1" id="userNameInput" placeholder="Kullan?c? ad?" />
+                            <input type="text" class="form-control mb-1" id="actionInput" placeholder="Aksiyon" />
+                            <button id="toOthersBtn" class="btn btn-warning btn-sm w-100" disabled>3. Di?erlerine (Others)</button>
+                        </div>
+
+                        <!-- 4. To Specific -->
+                        <div class="col-md-3 mb-2">
+                            <input type="text" class="form-control mb-1" id="targetIdInput" placeholder="Target Connection ID" />
+                            <input type="text" class="form-control mb-1" id="specificMsgInput" placeholder="Mesaj" />
+                            <button id="toSpecificBtn" class="btn btn-info btn-sm w-100" disabled>4. Belirli Ki?iye (Client)</button>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="row">
+                        <!-- 5. Multiple Clients -->
+                        <div class="col-md-4 mb-2">
+                            <textarea class="form-control mb-1" id="multipleIdsInput" rows="2" placeholder="Connection ID'ler (her sat?ra bir tane)"></textarea>
+                            <input type="text" class="form-control mb-1" id="multipleMsgInput" placeholder="Mesaj" />
+                            <button id="toMultipleBtn" class="btn btn-secondary btn-sm w-100" disabled>5. Çoklu Ki?i (Clients)</button>
+                        </div>
+
+                        <!-- 6. All Except -->
+                        <div class="col-md-4 mb-2">
+                            <textarea class="form-control mb-1" id="exceptIdsInput" rows="2" placeholder="Hariç tutulacak ID'ler"></textarea>
+                            <input type="text" class="form-control mb-1" id="exceptMsgInput" placeholder="Mesaj" />
+                            <button id="allExceptBtn" class="btn btn-dark btn-sm w-100" disabled>6. Hariç Tümüne (AllExcept)</button>
+                        </div>
+
+                        <!-- 7. Multiple Notifications -->
+                        <div class="col-md-4 mb-2">
+                            <input type="text" class="form-control mb-1" id="publicMsgInput" placeholder="Genel mesaj" />
+                            <input type="text" class="form-control mb-1" id="adminMsgInput" placeholder="Admin mesaj" />
+                            <button id="multiNotifBtn" class="btn btn-danger btn-sm w-100" disabled>7. Çoklu Bildirim</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mesaj Kategorileri -->
+    <div class="row">
+        <!-- Broadcast Mesajlar? -->
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h6>Broadcast Mesajlar? (All)</h6>
+                    <small>Tüm istemcilere gönderilen mesajlar</small>
+                </div>
+                <div class="card-body p-2" style="max-height: 250px; overflow-y: auto;">
+                    <div id="broadcastList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ki?isel Mesajlar -->
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h6>Ki?isel Mesajlar (Caller)</h6>
+                    <small>Sadece size gönderilen mesajlar</small>
+                </div>
+                <div class="card-body p-2" style="max-height: 250px; overflow-y: auto;">
+                    <div id="personalList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kullan?c? Aksiyonlar? -->
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-header bg-warning">
+                    <h6>Kullan?c? Aksiyonlar? (Others)</h6>
+                    <small>Di?er kullan?c?lar?n aksiyonlar?</small>
+                </div>
+                <div class="card-body p-2" style="max-height: 250px; overflow-y: auto;">
+                    <div id="actionsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Direkt Mesajlar -->
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h6>Direkt Mesajlar (Client)</h6>
+                    <small>Belirli bir ki?iden gelen mesajlar</small>
+                </div>
+                <div class="card-body p-2" style="max-height: 250px; overflow-y: auto;">
+                    <div id="directList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grup Mesajlar? -->
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h6>Grup Mesajlar? (Clients)</h6>
+                    <small>Belirli ki?ilere gönderilen mesajlar</small>
+                </div>
+                <div class="card-body p-2" style="max-height: 250px; overflow-y: auto;">
+                    <div id="groupList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sistem Bildirimleri -->
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h6>Sistem Bildirimleri</h6>
+                    <small>Ba?lant?, ayr?lma ve otomatik mesajlar</small>
+                </div>
+                <div class="card-body p-2" style="max-height: 250px; overflow-y: auto;">
+                    <div id="systemList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bilgilendirme -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="alert alert-light border">
+                <h6>?? Test ?puçlar?:</h6>
+                <ul class="mb-0">
+                    <li>Bu sayfay? birden fazla taray?c? penceresinde aç?n</li>
+                    <li>Her pencerede "Ba?lan"a t?klay?n</li>
+                    <li>Connection ID'leri not edin</li>
+                    <li>Farkl? senaryolar? test edin</li>
+                    <li>Her 30 saniyede bir otomatik sunucu mesaj? gelecektir</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+    <script src="~/js/03-receive-message.js"></script>
+}
